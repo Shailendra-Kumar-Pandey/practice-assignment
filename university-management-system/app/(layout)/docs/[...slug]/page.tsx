@@ -1,19 +1,34 @@
+import { Suspense } from "react";
+
 type DocsPageProps = {
   params: Promise<{
     slug: string[];
   }>;
 };
 
-export default async function DocsPage({
-  params,
-}: DocsPageProps) {
+async function DocsContent({ params }: DocsPageProps) {
   const { slug } = await params;
 
   return (
-    <div>
-      <h1>Documentation</h1>
-
-      <p>{slug.join(" / ")}</p>
+    <div className="mx-auto max-w-4xl px-6 py-12">
+      <h1 className="text-3xl font-bold text-slate-900">Documentation</h1>
+      <p className="mt-2 font-mono text-sm text-indigo-600">
+        {slug.join(" / ")}
+      </p>
     </div>
+  );
+}
+
+export default function DocsPage({ params }: DocsPageProps) {
+  return (
+    <Suspense
+      fallback={
+        <div className="mx-auto max-w-4xl px-6 py-12 text-sm text-slate-500">
+          Loading documentation...
+        </div>
+      }
+    >
+      <DocsContent params={params} />
+    </Suspense>
   );
 }
