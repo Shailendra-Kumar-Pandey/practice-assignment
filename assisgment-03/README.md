@@ -1,36 +1,26 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+## University Students Dashboard
 
-## Getting Started
-
-First, run the development server:
+Start the app from this directory:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000/Students](http://localhost:3000/Students).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Component boundaries
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `app/Students/page.tsx` is a **Server Component**. It loads the sample student roster on the server and composes the page.
+- `component/student-overview.tsx` is a **Server Component**. It calculates and renders student summary cards without client-side state or event handlers.
+- `component/dashboard-shell.tsx` is a **Client Component** because it hosts the interactive counter and accepts server-rendered page content through its `children` slot.
+- `component/counter.tsx` is a **Client Component** because incrementing and decrementing its value requires React state and click handlers.
+- `component/student-directory.tsx` is a **Client Component** because live filtering and removing rows use state.
+- `component/search-input.tsx` and `component/delete-button.tsx` are **Client Components** because they handle input and click events.
 
-## Learn More
+The directory starts with sample data. Removing a student updates the current page only; it does not write to a database.
 
-To learn more about Next.js, take a look at the following resources:
+### Database credentials
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+`lib/db.ts` is marked with `server-only` and reads `MONGODB_URI` from the server environment. Keep the value in a local `.env.local` file or your deployment's server-side environment configuration. Never prefix it with `NEXT_PUBLIC_` or import the database helper from a Client Component. The sample dashboard does not connect to MongoDB.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Run `npm run lint` and `npm run build` to validate the project.
